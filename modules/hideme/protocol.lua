@@ -86,6 +86,9 @@ local hideProtocolDataCache = {}
 --- @param syncRequest boolean|nil whether this is a sync request response
 --- @return void
 function module:SendHideMeMessage(syncRequest)
+    if not IsUnitGrouped(localPlayer) then
+        return
+    end
     ZO_ClearTable(hideProtocolDataCache)
     for id, enabled in pairs(self.sv.preferences) do -- intentionally use pairs instead of ipairs to avoid sending empty IDs
         if enabled then
@@ -102,6 +105,9 @@ end
 --- @param syncRequest boolean|nil whether this is a sync request response
 --- @return void
 function module:SendHideMeMessageDebounced(syncRequest)
+    if not IsUnitGrouped(localPlayer) then
+        return
+    end
     EM:RegisterForUpdate(addon_name .. "_HidemeMessageDebounce", self.updateDebounceInterval, function()
         EM:UnregisterForUpdate(addon_name .. "_HidemeMessageDebounce")
         self:SendHideMeMessage(syncRequest)
